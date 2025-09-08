@@ -6,16 +6,16 @@ HVMLFPM_INCLUDE_CONFIG_FILES_IF_EXISTS()
 
 HVMLFPM_EXECUTABLE_DECLARE(hvmlfpm)
 
+message("${PurC_INCLUDE_DIRS}")
+
 list(APPEND hvmlfpm_PRIVATE_INCLUDE_DIRECTORIES
     "${CMAKE_BINARY_DIR}"
     "${FORWARDING_HEADERS_DIR}"
 )
 
 list(APPEND hvmlfpm_SYSTEM_INCLUDE_DIRECTORIES
-    "${PURC_INCLUDE_DIRS}"
+    "${PurC_INCLUDE_DIRS}"
 )
-
-HVMLFPM_EXECUTABLE(hvmlfpm)
 
 list(APPEND hvmlfpm_SOURCES
     "hvml-fpm.c"
@@ -39,7 +39,7 @@ set_target_properties(hvmlfpm PROPERTIES
 )
 
 HVMLFPM_COMPUTE_SOURCES(hvmlfpm)
-HVMLFPM_FRAMEWORK(hvmlfpm)
+HVMLFPM_EXECUTABLE(hvmlfpm)
 
 install(TARGETS hvmlfpm DESTINATION "${SYSEXEC_INSTALL_DIR}/")
 
@@ -55,10 +55,8 @@ list(APPEND testexecutor_PRIVATE_INCLUDE_DIRECTORIES
 )
 
 list(APPEND testexecutor_SYSTEM_INCLUDE_DIRECTORIES
-    "${PURC_INCLUDE_DIRS}"
+    "${PurC_INCLUDE_DIRS}"
 )
-
-HVMLFPM_EXECUTABLE(testexecutor)
 
 list(APPEND testexecutor_SOURCES
     "test-executor.c"
@@ -75,7 +73,7 @@ set(testexecutor_LIBRARIES
 )
 
 HVMLFPM_COMPUTE_SOURCES(testexecutor)
-HVMLFPM_FRAMEWORK(testexecutor)
+HVMLFPM_EXECUTABLE(testexecutor)
 
 set_target_properties(testexecutor PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin"

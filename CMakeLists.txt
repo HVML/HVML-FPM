@@ -26,7 +26,7 @@ set(CMAKE_MODULE_PATH "${CMAKE_SOURCE_DIR}/source/cmake")
 # -----------------------------------------------------------------------------
 set(ALL_PORTS
     Linux
-    Mac
+    Darwin
     Windows
 )
 set(PORT "NOPORT" CACHE STRING "choose which HvmlFpm port to build (one of ${ALL_PORTS})")
@@ -134,8 +134,8 @@ set(CMAKE_POSITION_INDEPENDENT_CODE True)
 #------------------------------------------------------------------------------
 include(GlobalCommon)
 
-SET_PROJECT_VERSION(0 0 6)
-set(HVMLFPM_API_VERSION 0.0)
+SET_PROJECT_VERSION(0 9 26)
+set(HVMLFPM_API_VERSION 0.9)
 
 add_subdirectory(source)
 
